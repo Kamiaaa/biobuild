@@ -49,18 +49,18 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="h-24 bg-gray-900 shadow-lg fixed w-full z-80">
+    <nav className="bg-gray-900 shadow-lg fixed w-full z-80 py-1">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-24 gap-4">
+        <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="text-xl font-bold text-gray-800">
               <Image
                 src="/img/header-logo.png"
                 alt="logo"
-                height={200}
-                width={200}
-                className="w-40 h-auto"
+                height={100}
+                width={64}
+                className="h-14 w-auto"
               />
             </Link>
           </div>

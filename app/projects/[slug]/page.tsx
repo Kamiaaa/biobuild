@@ -5,6 +5,8 @@ import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import PopupAd from '@/app/components/PopupAd';
+import ImageGallery from '@/app/components/ImageGallery';
+import YouTubeSection from '@/app/components/YouTubeSection';
 
 interface Project {
   _id: string;
@@ -19,11 +21,13 @@ interface Project {
   floors: number;
   amenities: string[];
   image: string;
+  gallery: string[];
+  youtubeLinks: string[];
   createdAt?: string;
 }
 
 const ProjectDetailPage = () => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -31,7 +35,7 @@ const ProjectDetailPage = () => {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const res = await fetch(`/api/projects/${id}`);
+        const res = await fetch(`/api/projects/${slug}`);
         if (!res.ok) throw new Error('Project not found');
         const data = await res.json();
         setProject(data);
@@ -42,8 +46,8 @@ const ProjectDetailPage = () => {
       }
     };
 
-    if (id) fetchProject();
-  }, [id]);
+    if (slug) fetchProject();
+  }, [slug]);
 
   if (loading) {
     return (
@@ -169,7 +173,7 @@ const ProjectDetailPage = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column - Image */}
-          <div className="sticky top-8 h-fit">
+          <div className="md:sticky top-8 h-fit">
             <div className="rounded-xl overflow-hidden shadow-lg">
               <Image
                 src={project.image}
@@ -240,7 +244,7 @@ const ProjectDetailPage = () => {
               </div>
             )}
 
-            {project.createdAt && (
+            {/* {project.createdAt && (
               <div className="text-sm text-gray-500">
                 <p>
                   Last updated on {new Date(project.createdAt).toLocaleDateString('en-US', {
@@ -250,7 +254,19 @@ const ProjectDetailPage = () => {
                   })}
                 </p>
               </div>
-            )}
+            )} */}
+
+            {/* Project Gallery */}
+            <ImageGallery
+              images={project.gallery || []}
+              title="Project Gallery"
+            />
+
+            {/* YouTube Section */}
+            <YouTubeSection
+              youtubeLinks={project.youtubeLinks || []}
+              title="Related Videos"
+            />
           </div>
         </div>
       </div>
